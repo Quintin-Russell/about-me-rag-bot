@@ -6,6 +6,7 @@ dependencies = [
     "boto3>=1.45.6",
     "botocore[crt]>=1.45.6",
     "fastapi[standard]>=0.168.4",
+    "gunicorn>=27.0.1",
     "langchain>=1.7.1",
     "langchain-chroma>=1.2.0",
     "langchain-core>=1.9.6",
