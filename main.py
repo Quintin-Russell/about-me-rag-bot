@@ -51,6 +51,10 @@ class AskRequest(BaseModel):
     question: str = Field(description="question asked by user")
     messages: list[ChatMessage] = Field(default_factory=list, description="previous messages in the same thread")
 
+@app.get("/health")
+def health():
+    return {"ok": True}
+
 @app.post("/chat", response_model=AnswerWithCitations)
 def get_answer(body: AskRequest, request: Request) -> AnswerWithCitations:
     logger = request.app.state.logger
